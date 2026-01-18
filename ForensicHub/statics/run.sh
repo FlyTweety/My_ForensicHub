@@ -1,6 +1,6 @@
 #!/bin/bash
 
-yaml_config="${yaml_config:-/mnt/data1/dubo/workspace/ForensicHub/ForensicHub/statics/aigc/dire_train.yaml}"
+yaml_config="${yaml_config:-/gs/fs/tgh-25IDF/chenyang/ForensicHub/ForensicHub/statics/mesorch_test_my.yaml}"
 
 # 从 yaml 中读取 gpus、log_dir 和 flag
 gpus=$(python -c "import yaml; print(yaml.safe_load(open('$yaml_config'))['gpus'])")
@@ -16,9 +16,9 @@ mkdir -p ${base_dir}
 
 # 根据 flag 决定运行哪个脚本
 if [ "$flag" = "test" ]; then
-    script_path="ForensicHub/training_scripts/test.py"
+    script_path="training_scripts/test.py"
 elif [ "$flag" = "train" ]; then
-    script_path="ForensicHub/training_scripts/train.py"
+    script_path="training_scripts/train.py"
 else
     echo "配置文件中的 flag 字段必须是 'test' 或 'train'，当前是 '$flag'"
     exit 1

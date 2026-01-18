@@ -1,0 +1,41 @@
+/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/timm/optim/optim_factory.py:7: FutureWarning: Importing from timm.optim.optim_factory is deprecated, please import via timm.optim
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.optim", FutureWarning)
+/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/deepspeed/runtime/zero/linear.py:47: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @autocast_custom_fwd
+/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/deepspeed/runtime/zero/linear.py:66: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @autocast_custom_bwd
+E0111 23:08:16.587000 2037409 /gs/bs/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: -11) local_rank: 0 (pid: 2037509) of binary: /work/9/uq05909/miniconda3/envs/forensichub/bin/python
+Traceback (most recent call last):
+  File "/work/9/uq05909/miniconda3/envs/forensichub/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/9/uq05909/miniconda3/envs/forensichub/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=========================================================
+training_scripts/test.py FAILED
+---------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+---------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-01-11_23:08:16
+  host      : r5n3.c.t4.gsic.titech.ac.jp
+  rank      : 0 (local_rank: 0)
+  exitcode  : -11 (pid: 2037509)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 2037509
+=========================================================

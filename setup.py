@@ -1,6 +1,15 @@
 from setuptools import setup, find_packages
 
-from ForensicHub.version import __version__
+# from ForensicHub.version import __version__
+from setuptools import setup, find_packages
+import pathlib
+
+here = pathlib.Path(__file__).parent.resolve()
+
+version_ns = {}
+with open(here / "ForensicHub" / "version.py", encoding="utf-8") as f:
+    exec(f.read(), version_ns)
+__version__ = version_ns["__version__"]
 
 
 """
